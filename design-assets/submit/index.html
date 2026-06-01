@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>aitools.direct — Submit a Tool</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    /* Submit Page Layout */
+    .submit-layout {
+      padding: var(--space-12) 0 var(--space-20);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .submit-header {
+      text-align: center;
+      margin-bottom: var(--space-10);
+    }
+
+    .submit-header h1 {
+      font-size: var(--text-3xl);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-tight);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-3);
+    }
+
+    .submit-header p {
+      font-size: var(--text-base);
+      color: var(--color-text-secondary);
+      line-height: var(--leading-relaxed);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Progress Steps */
+    .form-steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: var(--space-10);
+    }
+
+    .form-step {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .step-number {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      flex-shrink: 0;
+    }
+
+    .step-number.active {
+      background: var(--color-brand);
+      color: var(--color-bg-primary);
+    }
+
+    .step-number.completed {
+      background: var(--color-success);
+      color: var(--color-bg-primary);
+    }
+
+    .step-number.pending {
+      background: var(--color-bg-tertiary);
+      color: var(--color-text-quaternary);
+      border: 1px solid var(--color-border);
+    }
+
+    .step-label {
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+      color: var(--color-text-secondary);
+    }
+
+    .step-label.active {
+      color: var(--color-text-primary);
+    }
+
+    .step-line {
+      width: 48px;
+      height: 1px;
+      background: var(--color-border);
+      margin: 0 var(--space-3);
+    }
+
+    .step-line.completed {
+      background: var(--color-success);
+    }
+
+    /* Form Card */
+    .form-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      margin-bottom: var(--space-4);
+    }
+
+    .form-section-title {
+      font-size: var(--text-lg);
+      font-weight: var(--weight-semibold);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-1);
+    }
+
+    .form-section-desc {
+      font-size: var(--text-sm);
+      color: var(--color-text-tertiary);
+      margin-bottom: var(--space-6);
+    }
+
+    .form-group {
+      margin-bottom: var(--space-5);
+    }
+
+    .form-label {
+      display: block;
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    .form-label .required {
+      color: var(--color-error);
+      margin-left: 2px;
+    }
+
+    .form-label .optional {
+      color: var(--color-text-quaternary);
+      font-weight: var(--weight-normal);
+      font-size: var(--text-xs);
+      margin-left: var(--space-1);
+    }
+
+    .form-hint {
+      font-size: var(--text-xs);
+      color: var(--color-text-quaternary);
+      margin-top: var(--space-1);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-bg-tertiary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      color: var(--color-text-primary);
+      font-size: var(--text-base);
+      font-family: var(--font-sans);
+      transition: border-color var(--transition-fast);
+    }
+
+    .form-input::placeholder {
+      color: var(--color-text-quaternary);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--color-border-focus);
+      box-shadow: 0 0 0 3px var(--color-brand-glow);
+    }
+
+    textarea.form-input {
+      min-height: 120px;
+      resize: vertical;
+      line-height: var(--leading-relaxed);
+    }
+
+    select.form-input {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
+    /* Two-column form layout */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+    }
+
+    /* Icon upload */
+    .icon-upload {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .icon-preview {
+      width: 72px;
+      height: 72px;
+      border-radius: var(--radius-lg);
+      background: var(--color-bg-tertiary);
+      border: 2px dashed var(--color-border-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-sm);
+      color: var(--color-text-quaternary);
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .icon-preview:hover {
+      border-color: var(--color-brand);
+      color: var(--color-brand);
+    }
+
+    .icon-upload-info {
+      flex: 1;
+    }
+
+    .icon-upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
+      background: var(--color-bg-tertiary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .icon-upload-btn:hover {
+      border-color: var(--color-border-hover);
+      color: var(--color-text-primary);
+    }
+
+    /* Tag input */
+    .tag-input-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-3);
+      background: var(--color-bg-tertiary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      min-height: 44px;
+      align-items: center;
+    }
+
+    .tag-input-container:focus-within {
+      border-color: var(--color-border-focus);
+      box-shadow: 0 0 0 3px var(--color-brand-glow);
+    }
+
+    .tag-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: 2px var(--space-2);
+      background: var(--color-brand-surface);
+      border: 1px solid rgba(34,211,238,0.15);
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      color: var(--color-brand);
+    }
+
+    .tag-item .remove-tag {
+      cursor: pointer;
+      opacity: 0.7;
+      font-size: 12px;
+    }
+
+    .tag-item .remove-tag:hover {
+      opacity: 1;
+    }
+
+    .tag-input {
+      flex: 1;
+      min-width: 120px;
+      background: none;
+      border: none;
+      color: var(--color-text-primary);
+      font-size: var(--text-sm);
+      padding: 2px;
+    }
+
+    .tag-input:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    .tag-input::placeholder {
+      color: var(--color-text-quaternary);
+    }
+
+    /* Pricing toggle */
+    .pricing-toggle {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .pricing-option {
+      padding: var(--space-2) var(--space-4);
+      background: var(--color-bg-tertiary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .pricing-option:hover {
+      border-color: var(--color-border-hover);
+      color: var(--color-text-primary);
+    }
+
+    .pricing-option.selected {
+      background: var(--color-brand-surface);
+      border-color: rgba(34,211,238,0.2);
+      color: var(--color-brand);
+    }
+
+    /* Screenshot upload */
+    .screenshots-upload {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+    }
+
+    .screenshot-slot {
+      aspect-ratio: 16/10;
+      background: var(--color-bg-tertiary);
+      border: 2px dashed var(--color-border-hover);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      font-size: var(--text-xs);
+      color: var(--color-text-quaternary);
+    }
+
+    .screenshot-slot:hover {
+      border-color: var(--color-brand);
+      color: var(--color-brand);
+    }
+
+    .screenshot-slot.filled {
+      border-style: solid;
+      border-color: var(--color-border);
+      background: linear-gradient(135deg, var(--color-bg-tertiary), var(--color-bg-elevated));
+    }
+
+    /* Form actions */
+    .form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: var(--space-8);
+    }
+
+    .form-actions-left {
+      font-size: var(--text-sm);
+      color: var(--color-text-tertiary);
+    }
+
+    .form-actions-right {
+      display: flex;
+      gap: var(--space-3);
+    }
+
+    /* Info box */
+    .info-box {
+      display: flex;
+      gap: var(--space-3);
+      padding: var(--space-4);
+      background: var(--color-brand-surface);
+      border: 1px solid rgba(34,211,238,0.12);
+      border-radius: var(--radius-lg);
+      margin-bottom: var(--space-6);
+    }
+
+    .info-box-icon {
+      font-size: var(--text-lg);
+      flex-shrink: 0;
+    }
+
+    .info-box-content {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      line-height: var(--leading-relaxed);
+    }
+
+    .info-box-content strong {
+      color: var(--color-text-primary);
+      font-weight: var(--weight-medium);
+    }
+
+    /* Checkbox group */
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+    }
+
+    .checkbox-label:hover {
+      color: var(--color-text-primary);
+    }
+
+    /* URL input with icon */
+    .input-with-icon {
+      position: relative;
+    }
+
+    .input-with-icon .form-input {
+      padding-left: 40px;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-text-quaternary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <div class="logo">
+        <div class="logo-mark">ai</div>
+        aitools.direct
+      </div>
+      <div class="nav-links">
+        <a href="#" class="nav-link">Explore</a>
+        <a href="#" class="nav-link">Categories</a>
+        <a href="#" class="nav-link active">Submit Tool</a>
+        <a href="#" class="nav-link">API</a>
+      </div>
+      <div class="nav-right">
+        <button class="btn btn-ghost">Sign In</button>
+        <button class="btn btn-primary">Submit Tool</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SUBMIT FORM -->
+  <div class="container submit-layout">
+    <div class="submit-header">
+      <h1>Submit your AI tool</h1>
+      <p>Get your tool in front of thousands of users searching for AI solutions. Free listings are reviewed within 48 hours.</p>
+    </div>
+
+    <!-- Steps -->
+    <div class="form-steps">
+      <div class="form-step">
+        <div class="step-number completed">✓</div>
+        <span class="step-label active">Basic Info</span>
+      </div>
+      <div class="step-line completed"></div>
+      <div class="form-step">
+        <div class="step-number active">2</div>
+        <span class="step-label active">Details</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="form-step">
+        <div class="step-number pending">3</div>
+        <span class="step-label">Media</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="form-step">
+        <div class="step-number pending">4</div>
+        <span class="step-label">Review</span>
+      </div>
+    </div>
+
+    <!-- Info Box -->
+    <div class="info-box">
+      <div class="info-box-icon">💡</div>
+      <div class="info-box-content">
+        <strong>Step 2 of 4:</strong> Tell us more about your tool. The more details you provide, the better your listing will perform in search results. Fields marked with <span style="color: var(--color-error);">*</span> are required.
+      </div>
+    </div>
+
+    <!-- Form Section: Description -->
+    <div class="form-card">
+      <div class="form-section-title">Description & Positioning</div>
+      <div class="form-section-desc">Help users understand what your tool does and why they should try it.</div>
+
+      <div class="form-group">
+        <label class="form-label">Short Description <span class="required">*</span></label>
+        <input type="text" class="form-input" placeholder="A one-liner that describes your tool (max 120 characters)" maxlength="120">
+        <div class="form-hint">This appears in search results and tool cards. Keep it concise and compelling.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Full Description <span class="required">*</span></label>
+        <textarea class="form-input" placeholder="Describe what your tool does, who it's for, and what makes it unique..."></textarea>
+        <div class="form-hint">Markdown supported. Aim for 200-500 words. Include key features and use cases.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Key Features <span class="required">*</span></label>
+        <div class="tag-input-container">
+          <span class="tag-item">AI-powered generation<span class="remove-tag">×</span></span>
+          <span class="tag-item">API access<span class="remove-tag">×</span></span>
+          <span class="tag-item">Team collaboration<span class="remove-tag">×</span></span>
+          <input type="text" class="tag-input" placeholder="Type a feature and press Enter...">
+        </div>
+        <div class="form-hint">Add 3-8 key features. These appear as bullet points on your listing.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Use Cases <span class="optional">optional</span></label>
+        <div class="tag-input-container">
+          <input type="text" class="tag-input" placeholder="e.g. Content creation, Code review, Data analysis...">
+        </div>
+        <div class="form-hint">What scenarios is your tool best suited for?</div>
+      </div>
+    </div>
+
+    <!-- Form Section: Pricing -->
+    <div class="form-card">
+      <div class="form-section-title">Pricing & Access</div>
+      <div class="form-section-desc">How do users access your tool?</div>
+
+      <div class="form-group">
+        <label class="form-label">Pricing Model <span class="required">*</span></label>
+        <div class="pricing-toggle">
+          <div class="pricing-option selected">Free</div>
+          <div class="pricing-option">Freemium</div>
+          <div class="pricing-option">Paid</div>
+          <div class="pricing-option">Subscription</div>
+          <div class="pricing-option">One-time Purchase</div>
+          <div class="pricing-option">Usage-based</div>
+          <div class="pricing-option">Enterprise</div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Starting Price <span class="optional">optional</span></label>
+          <input type="text" class="form-input" placeholder="e.g. $19/mo">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Free Tier <span class="optional">optional</span></label>
+          <select class="form-input">
+            <option value="">Select...</option>
+            <option>Yes — Unlimited</option>
+            <option>Yes — Limited</option>
+            <option>Free Trial</option>
+            <option>No Free Tier</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Pricing Page URL <span class="optional">optional</span></label>
+        <div class="input-with-icon">
+          <span class="input-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </span>
+          <input type="url" class="form-input" placeholder="https://your-tool.com/pricing">
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Section: Technical -->
+    <div class="form-card">
+      <div class="form-section-title">Technical Details</div>
+      <div class="form-section-desc">Help technical users evaluate your tool.</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">API Available <span class="required">*</span></label>
+          <select class="form-input">
+            <option value="">Select...</option>
+            <option>Yes — REST API</option>
+            <option>Yes — GraphQL</option>
+            <option>Yes — Both</option>
+            <option>No API</option>
+            <option>Coming Soon</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Platforms <span class="required">*</span></label>
+          <select class="form-input">
+            <option value="">Select all that apply...</option>
+            <option>Web App</option>
+            <option>iOS App</option>
+            <option>Android App</option>
+            <option>Browser Extension</option>
+            <option>Desktop App</option>
+            <option>CLI Tool</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Input Modalities <span class="optional">optional</span></label>
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <div class="checkbox"></div>
+            Text
+          </label>
+          <label class="checkbox-label">
+            <div class="checkbox"></div>
+            Image
+          </label>
+          <label class="checkbox-label">
+            <div class="checkbox"></div>
+            Audio
+          </label>
+          <label class="checkbox-label">
+            <div class="checkbox"></div>
+            Video
+          </label>
+          <label class="checkbox-label">
+            <div class="checkbox"></div>
+            File Upload
+          </label>
+          <label class="checkbox-label">
+            <div class="checkbox"></div>
+            Code
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Underlying Model <span class="optional">optional</span></label>
+        <input type="text" class="form-input" placeholder="e.g. GPT-4, Claude, Gemini, Custom, Multiple...">
+        <div class="form-hint">What AI model(s) does your tool use? Users often search by model.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Integrations <span class="optional">optional</span></label>
+        <div class="tag-input-container">
+          <span class="tag-item">Slack<span class="remove-tag">×</span></span>
+          <span class="tag-item">Zapier<span class="remove-tag">×</span></span>
+          <input type="text" class="tag-input" placeholder="Type an integration and press Enter...">
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Section: Links -->
+    <div class="form-card">
+      <div class="form-section-title">Links & Contact</div>
+      <div class="form-section-desc">Where can users find you?</div>
+
+      <div class="form-group">
+        <label class="form-label">Website URL <span class="required">*</span></label>
+        <div class="input-with-icon">
+          <span class="input-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </span>
+          <input type="url" class="form-input" placeholder="https://your-tool.com">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Documentation URL <span class="optional">optional</span></label>
+          <div class="input-with-icon">
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </span>
+            <input type="url" class="form-input" placeholder="https://docs.your-tool.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">API Docs URL <span class="optional">optional</span></label>
+          <div class="input-with-icon">
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </span>
+            <input type="url" class="form-input" placeholder="https://api.your-tool.com/docs">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Twitter / X <span class="optional">optional</span></label>
+          <div class="input-with-icon">
+            <span class="input-icon">@</span>
+            <input type="text" class="form-input" placeholder="your_tool">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contact Email <span class="optional">optional</span></label>
+          <div class="input-with-icon">
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <input type="email" class="form-input" placeholder="hello@your-tool.com">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <div class="form-actions-left">
+        <button class="btn btn-ghost">← Back</button>
+      </div>
+      <div class="form-actions-right">
+        <button class="btn btn-secondary">Save Draft</button>
+        <button class="btn btn-primary btn-lg">Continue to Media →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="logo" style="font-size: var(--text-base);">
+        <div class="logo-mark" style="width: 24px; height: 24px; font-size: 10px;">ai</div>
+        aitools.direct
+      </div>
+      <div class="footer-links">
+        <a href="#" class="footer-link">About</a>
+        <a href="#" class="footer-link">Submit Tool</a>
+        <a href="#" class="footer-link">API</a>
+        <a href="#" class="footer-link">Privacy</a>
+        <a href="#" class="footer-link">Terms</a>
+      </div>
+      <div class="footer-copy">© 2025 aitools.direct</div>
+    </div>
+  </footer>
+
+</body>
+</html>

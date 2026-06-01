@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>aitools.direct — Claude 3.5 Sonnet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    /* Detail Page Layout */
+    .detail-layout {
+      padding: var(--space-8) 0 var(--space-16);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: var(--space-8);
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+      color: var(--color-text-tertiary);
+      margin-bottom: var(--space-8);
+    }
+
+    .breadcrumb a:hover {
+      color: var(--color-text-primary);
+    }
+
+    .breadcrumb-sep {
+      color: var(--color-text-quaternary);
+    }
+
+    /* Hero Section */
+    .tool-hero {
+      padding: var(--space-8);
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      margin-bottom: var(--space-6);
+    }
+
+    .tool-hero-top {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-5);
+      margin-bottom: var(--space-6);
+    }
+
+    .tool-hero-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: var(--weight-semibold);
+      flex-shrink: 0;
+    }
+
+    .tool-hero-info h1 {
+      font-size: var(--text-3xl);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-tight);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    .tool-hero-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .tool-hero-rating {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .tool-hero-rating .stars {
+      font-size: var(--text-sm);
+    }
+
+    .tool-hero-rating .score {
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
+      color: var(--color-text-primary);
+    }
+
+    .tool-hero-rating .reviews {
+      font-size: var(--text-sm);
+      color: var(--color-text-tertiary);
+    }
+
+    .tool-hero-actions {
+      display: flex;
+      gap: var(--space-3);
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .tool-hero-desc {
+      font-size: var(--text-base);
+      color: var(--color-text-secondary);
+      line-height: var(--leading-relaxed);
+      max-width: 720px;
+    }
+
+    /* Tags */
+    .tool-tags {
+      display: flex;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .tool-tag {
+      padding: var(--space-1) var(--space-3);
+      background: var(--color-bg-tertiary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      color: var(--color-text-secondary);
+    }
+
+    /* Screenshot Gallery */
+    .screenshots {
+      margin-bottom: var(--space-6);
+    }
+
+    .screenshots-title {
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-4);
+    }
+
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: var(--space-3);
+    }
+
+    .screenshot {
+      background: var(--color-bg-tertiary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .screenshot-main {
+      grid-row: span 2;
+    }
+
+    .screenshot-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-sm);
+      color: var(--color-text-quaternary);
+      background: linear-gradient(135deg, var(--color-bg-tertiary), var(--color-bg-elevated));
+    }
+
+    .screenshot-placeholder::after {
+      content: '📸 Screenshot';
+      font-size: var(--text-sm);
+    }
+
+    /* Content Sections */
+    .detail-content section {
+      margin-bottom: var(--space-8);
+    }
+
+    .detail-content h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--weight-semibold);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-4);
+    }
+
+    .detail-content p {
+      font-size: var(--text-base);
+      color: var(--color-text-secondary);
+      line-height: var(--leading-relaxed);
+      margin-bottom: var(--space-4);
+    }
+
+    /* Pros/Cons */
+    .pros-cons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-5);
+    }
+
+    .pros, .cons {
+      padding: var(--space-5);
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+    }
+
+    .pros h3 {
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
+      color: var(--color-success);
+      margin-bottom: var(--space-3);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-wide);
+    }
+
+    .cons h3 {
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
+      color: var(--color-error);
+      margin-bottom: var(--space-3);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-wide);
+    }
+
+    .pros li, .cons li {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      padding: var(--space-2) 0;
+      border-bottom: 1px solid var(--color-border);
+      line-height: var(--leading-relaxed);
+    }
+
+    .pros li:last-child, .cons li:last-child {
+      border-bottom: none;
+    }
+
+    /* Specs Table */
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .specs-table tr {
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .specs-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .specs-table td {
+      padding: var(--space-3) 0;
+      font-size: var(--text-sm);
+      vertical-align: top;
+    }
+
+    .specs-table td:first-child {
+      color: var(--color-text-tertiary);
+      width: 180px;
+      padding-right: var(--space-4);
+    }
+
+    .specs-table td:last-child {
+      color: var(--color-text-primary);
+    }
+
+    /* Reviews */
+    .review-card {
+      padding: var(--space-5);
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      margin-bottom: var(--space-4);
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+    }
+
+    .review-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--color-bg-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
+      color: var(--color-text-secondary);
+    }
+
+    .review-author {
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+      color: var(--color-text-primary);
+    }
+
+    .review-date {
+      font-size: var(--text-xs);
+      color: var(--color-text-quaternary);
+    }
+
+    .review-stars {
+      margin-left: auto;
+    }
+
+    .review-text {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      line-height: var(--leading-relaxed);
+    }
+
+    /* Sidebar */
+    .detail-sidebar {
+      position: sticky;
+      top: 80px;
+      align-self: start;
+    }
+
+    .sidebar-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      margin-bottom: var(--space-4);
+    }
+
+    .sidebar-cta {
+      width: 100%;
+      text-align: center;
+      justify-content: center;
+      margin-bottom: var(--space-3);
+    }
+
+    .pricing-display {
+      text-align: center;
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: var(--space-4);
+    }
+
+    .pricing-label {
+      font-size: var(--text-xs);
+      color: var(--color-text-quaternary);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-wide);
+      margin-bottom: var(--space-2);
+    }
+
+    .pricing-value {
+      font-size: var(--text-3xl);
+      font-weight: var(--weight-semibold);
+      color: var(--color-text-primary);
+    }
+
+    .pricing-period {
+      font-size: var(--text-sm);
+      color: var(--color-text-tertiary);
+    }
+
+    .sidebar-stats {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .sidebar-stat {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sidebar-stat-label {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .sidebar-stat-value {
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+      color: var(--color-text-primary);
+    }
+
+    /* Alternatives */
+    .alt-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--color-border);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .alt-item:last-child {
+      border-bottom: none;
+    }
+
+    .alt-item:hover {
+      opacity: 0.8;
+    }
+
+    .alt-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
+      flex-shrink: 0;
+    }
+
+    .alt-name {
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+      color: var(--color-text-primary);
+    }
+
+    .alt-rating {
+      font-size: var(--text-xs);
+      color: var(--color-text-tertiary);
+      margin-left: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <div class="logo">
+        <div class="logo-mark">ai</div>
+        aitools.direct
+      </div>
+      <div class="nav-links">
+        <a href="#" class="nav-link active">Explore</a>
+        <a href="#" class="nav-link">Categories</a>
+        <a href="#" class="nav-link">Submit Tool</a>
+        <a href="#" class="nav-link">API</a>
+      </div>
+      <div class="nav-right">
+        <button class="btn btn-ghost">Sign In</button>
+        <button class="btn btn-primary">Submit Tool</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- DETAIL PAGE -->
+  <div class="container detail-layout">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="#">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="#">LLM & Chat</a>
+      <span class="breadcrumb-sep">/</span>
+      <span style="color: var(--color-text-primary);">Claude 3.5 Sonnet</span>
+    </div>
+
+    <div class="detail-grid">
+      <!-- Main Content -->
+      <div class="detail-main">
+        <!-- Hero -->
+        <div class="tool-hero">
+          <div class="tool-hero-top">
+            <div class="tool-hero-icon" style="background: linear-gradient(135deg, #22d3ee, #06b6d4); color: #0b0e14;">
+              C
+            </div>
+            <div class="tool-hero-info">
+              <h1>Claude 3.5 Sonnet</h1>
+              <div class="tool-hero-meta">
+                <span class="badge badge-brand">LLM & Chat</span>
+                <span class="badge badge-success">Verified</span>
+                <div class="tool-hero-rating">
+                  <span class="stars">★★★★★</span>
+                  <span class="score">4.9</span>
+                  <span class="reviews">(3,247 reviews)</span>
+                </div>
+              </div>
+            </div>
+            <div class="tool-hero-actions">
+              <button class="btn btn-primary btn-lg">Visit Website →</button>
+              <button class="btn btn-secondary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                Save
+              </button>
+            </div>
+          </div>
+          <div class="tool-hero-desc">
+            Anthropic's most intelligent model yet. Claude 3.5 Sonnet delivers best-in-class performance on reasoning, coding, and analysis tasks with a 200K context window. It's the ideal assistant for complex workflows, research, and creative projects.
+          </div>
+          <div class="tool-tags">
+            <span class="tool-tag">Conversational AI</span>
+            <span class="tool-tag">Code Generation</span>
+            <span class="tool-tag">Analysis</span>
+            <span class="tool-tag">200K Context</span>
+            <span class="tool-tag">Vision</span>
+            <span class="tool-tag">API</span>
+          </div>
+        </div>
+
+        <!-- Screenshots -->
+        <div class="screenshots">
+          <div class="screenshots-title">Screenshots</div>
+          <div class="screenshots-grid">
+            <div class="screenshot screenshot-main">
+              <div class="screenshot-placeholder">Main Interface</div>
+            </div>
+            <div class="screenshot">
+              <div class="screenshot-placeholder">Code View</div>
+            </div>
+            <div class="screenshot">
+              <div class="screenshot-placeholder">Artifacts</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- About -->
+        <div class="detail-content">
+          <section>
+            <h2>About Claude 3.5 Sonnet</h2>
+            <p>Claude 3.5 Sonnet is Anthropic's most capable AI model, delivering state-of-the-art performance across a wide range of tasks. It represents a significant leap forward from the Claude 3 family, with notable improvements in coding, reasoning, and multimodal understanding.</p>
+            <p>The model features a massive 200,000 token context window, equivalent to roughly 150,000 words or a 500-page book. This makes it exceptionally well-suited for analyzing long documents, conducting deep research, and maintaining context across extended conversations.</p>
+            <p>Key capabilities include advanced code generation and debugging, sophisticated data analysis, document summarization, and creative writing. Claude 3.5 Sonson also supports vision inputs, allowing it to analyze images, charts, and diagrams alongside text.</p>
+          </section>
+
+          <!-- Pros/Cons -->
+          <section>
+            <h2>Pros & Cons</h2>
+            <div class="pros-cons">
+              <div class="pros">
+                <h3>✓ Pros</h3>
+                <ul>
+                  <li>Best-in-class reasoning and analysis</li>
+                  <li>200K context window — industry leading</li>
+                  <li>Excellent code generation capabilities</li>
+                  <li>Strong safety and alignment</li>
+                  <li>Vision support for image analysis</li>
+                  <li>Well-documented API</li>
+                </ul>
+              </div>
+              <div class="cons">
+                <h3>✗ Cons</h3>
+                <ul>
+                  <li>Free tier has usage limits</li>
+                  <li>Slower than GPT-3.5 Turbo</li>
+                  <li>No real-time web browsing</li>
+                  <li>Image generation not supported</li>
+                  <li>API pricing can add up at scale</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Specs -->
+          <section>
+            <h2>Specifications</h2>
+            <table class="specs-table">
+              <tr>
+                <td>Developer</td>
+                <td>Anthropic</td>
+              </tr>
+              <tr>
+                <td>Model Type</td>
+                <td>Large Language Model (LLM)</td>
+              </tr>
+              <tr>
+                <td>Context Window</td>
+                <td>200,000 tokens</td>
+              </tr>
+              <tr>
+                <td>Input Modalities</td>
+                <td>Text, Image (Vision)</td>
+              </tr>
+              <tr>
+                <td>Output Modalities</td>
+                <td>Text</td>
+              </tr>
+              <tr>
+                <td>API Available</td>
+                <td>Yes — REST API</td>
+              </tr>
+              <tr>
+                <td>SDKs</td>
+                <td>Python, TypeScript, Go, Ruby</td>
+              </tr>
+              <tr>
+                <td>Rate Limits</td>
+                <td>Tier-based (Free: 5 req/min, Pro: 50 req/min)</td>
+              </tr>
+              <tr>
+                <td>Data Retention</td>
+                <td>0 days (not used for training)</td>
+              </tr>
+              <tr>
+                <td>Launch Date</td>
+                <td>June 20, 2024</td>
+              </tr>
+              <tr>
+                <td>Website</td>
+                <td><a href="#" style="color: var(--color-brand);">claude.ai</a></td>
+              </tr>
+            </table>
+          </section>
+
+          <!-- Reviews -->
+          <section>
+            <h2>User Reviews <span style="color: var(--color-text-tertiary); font-weight: var(--weight-normal);">(3,247)</span></h2>
+
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-avatar">MK</div>
+                <div>
+                  <div class="review-author">Michael K.</div>
+                  <div class="review-date">2 days ago</div>
+                </div>
+                <div class="review-stars stars">★★★★★</div>
+              </div>
+              <div class="review-text">
+                Claude 3.5 Sonnet is hands-down the best AI assistant for coding and analysis. The 200K context window is a game-changer — I can feed it entire codebases and get meaningful refactoring suggestions. The Artifacts feature is brilliant for iterative work.
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-avatar">SJ</div>
+                <div>
+                  <div class="review-author">Sarah J.</div>
+                  <div class="review-date">1 week ago</div>
+                </div>
+                <div class="review-stars stars">★★★★☆</div>
+              </div>
+              <div class="review-text">
+                Excellent for research and writing tasks. The reasoning capabilities are noticeably better than GPT-4. Only downside is the free tier limits — I hit them quickly. The Pro plan is worth it if you use it daily.
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-avatar">RP</div>
+                <div>
+                  <div class="review-author">Raj P.</div>
+                  <div class="review-date">2 weeks ago</div>
+                </div>
+                <div class="review-stars stars">★★★★★</div>
+              </div>
+              <div class="review-text">
+                We integrated Claude's API into our customer support workflow. The response quality is consistently high, and the safety guardrails mean we rarely get inappropriate outputs. The API documentation is excellent.
+              </div>
+            </div>
+
+            <button class="btn btn-secondary" style="width:100%; justify-content:center;">View all 3,247 reviews</button>
+          </section>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="detail-sidebar">
+        <!-- Pricing Card -->
+        <div class="sidebar-card">
+          <div class="pricing-display">
+            <div class="pricing-label">Starting at</div>
+            <div class="pricing-value">Free</div>
+            <div class="pricing-period">Pro from $20/month</div>
+          </div>
+          <button class="btn btn-primary btn-lg sidebar-cta">Try Claude Free →</button>
+          <button class="btn btn-secondary sidebar-cta" style="margin-bottom:0;">View Pricing Plans</button>
+
+          <hr class="divider">
+
+          <div class="sidebar-stats">
+            <div class="sidebar-stat">
+              <span class="sidebar-stat-label">Category</span>
+              <span class="sidebar-stat-value">LLM & Chat</span>
+            </div>
+            <div class="sidebar-stat">
+              <span class="sidebar-stat-label">Pricing</span>
+              <span class="sidebar-stat-value" style="color: var(--color-warning);">Freemium</span>
+            </div>
+            <div class="sidebar-stat">
+              <span class="sidebar-stat-label">Platform</span>
+              <span class="sidebar-stat-value">Web, API, iOS</span>
+            </div>
+            <div class="sidebar-stat">
+              <span class="sidebar-stat-label">Users</span>
+              <span class="sidebar-stat-value">10M+</span>
+            </div>
+            <div class="sidebar-stat">
+              <span class="sidebar-stat-label">Founded</span>
+              <span class="sidebar-stat-value">2021</span>
+            </div>
+            <div class="sidebar-stat">
+              <span class="sidebar-stat-label">Headquarters</span>
+              <span class="sidebar-stat-value">San Francisco, CA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alternatives -->
+        <div class="sidebar-card">
+          <div class="filter-title" style="margin-bottom: var(--space-3);">Similar Tools</div>
+          <div class="alt-item">
+            <div class="alt-icon" style="background: linear-gradient(135deg, #f97316, #ea580c); color: #0b0e14;">G</div>
+            <div class="alt-name">ChatGPT</div>
+            <div class="alt-rating">★ 4.8</div>
+          </div>
+          <div class="alt-item">
+            <div class="alt-icon" style="background: linear-gradient(135deg, #a78bfa, #7c3aed); color: #0b0e14;">G</div>
+            <div class="alt-name">Gemini Pro</div>
+            <div class="alt-rating">★ 4.5</div>
+          </div>
+          <div class="alt-item">
+            <div class="alt-icon" style="background: linear-gradient(135deg, #60a5fa, #3b82f6); color: #0b0e14;">P</div>
+            <div class="alt-name">Perplexity</div>
+            <div class="alt-rating">★ 4.7</div>
+          </div>
+          <div class="alt-item">
+            <div class="alt-icon" style="background: linear-gradient(135deg, #34d399, #10b981); color: #0b0e14;">M</div>
+            <div class="alt-name">Mistral Large</div>
+            <div class="alt-rating">★ 4.3</div>
+          </div>
+        </div>
+
+        <!-- Share -->
+        <div class="sidebar-card">
+          <div class="filter-title" style="margin-bottom: var(--space-3);">Share</div>
+          <div style="display:flex; gap: var(--space-2);">
+            <button class="btn btn-secondary" style="flex:1; justify-content:center; font-size: var(--text-xs);">Twitter</button>
+            <button class="btn btn-secondary" style="flex:1; justify-content:center; font-size: var(--text-xs);">LinkedIn</button>
+            <button class="btn btn-secondary" style="flex:1; justify-content:center; font-size: var(--text-xs);">Copy</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="logo" style="font-size: var(--text-base);">
+        <div class="logo-mark" style="width: 24px; height: 24px; font-size: 10px;">ai</div>
+        aitools.direct
+      </div>
+      <div class="footer-links">
+        <a href="#" class="footer-link">About</a>
+        <a href="#" class="footer-link">Submit Tool</a>
+        <a href="#" class="footer-link">API</a>
+        <a href="#" class="footer-link">Privacy</a>
+        <a href="#" class="footer-link">Terms</a>
+      </div>
+      <div class="footer-copy">© 2025 aitools.direct</div>
+    </div>
+  </footer>
+
+</body>
+</html>
