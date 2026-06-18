@@ -25,7 +25,7 @@ export const categories: Category[] = [
     slug: 'coding-assistants',
     description: 'AI coding tools and assistants that help developers write code faster, debug efficiently, and automate repetitive programming tasks.',
     icon: 'code',
-    toolCount: 2,
+    toolCount: 3,
     subcategories: ['Code Completion', 'Code Review', 'Debugging', 'Documentation']
   },
   {
@@ -205,6 +205,25 @@ export const tools: Tool[] = [
     website: 'https://cursor.sh',
     badge: 'Trending',
     createdAt: '2023-03-15'
+  },
+  {
+    id: 'tool-13',
+    name: 'Roblox GUI Maker',
+    slug: 'roblox-gui-maker',
+    description: 'Free Roblox Studio GUI generator that turns prompts into game UI layouts and Lua starter code.',
+    longDescription: 'Roblox GUI Maker helps Roblox creators prototype ScreenGui-style interfaces from natural language prompts. It generates practical GUI layouts and Lua starter code that can be reviewed, adjusted, and adapted inside Roblox Studio.',
+    category: 'cat-3',
+    subcategory: 'Code Completion',
+    image: '/tools/roblox-gui-maker.webp',
+    screenshot: '/tools/roblox-gui-maker-screenshot.webp',
+    pricing: 'free',
+    pricingDetails: 'Free to use in the browser.',
+    rating: 4.4,
+    reviewCount: 182,
+    features: ['Prompt-based Roblox GUI generation', 'Lua starter code output', 'ScreenGui-style layout prototyping', 'Roblox Studio workflow support', 'Fast game UI iteration', 'Browser-based access'],
+    website: 'https://robloxguimaker.dev/',
+    badge: 'New',
+    createdAt: '2026-06-18'
   },
   {
     id: 'tool-8',
