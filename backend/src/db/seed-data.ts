@@ -309,6 +309,16 @@ export const seedTools: SeedTool[] = [
     tags: ['ui-generation', 'react', 'tailwind', 'components'],
     featured: false,
   },
+  {
+    name: 'Roblox GUI Maker',
+    description: 'Free Roblox Studio GUI generator that turns prompts into ScreenGui-style layouts and Lua starter code for faster game UI prototyping.',
+    category: 'Code & Development',
+    pricing_model: 'free',
+    website_url: 'https://robloxguimaker.dev/',
+    logo_url: null,
+    tags: ['roblox', 'lua', 'game-ui', 'ui-generation'],
+    featured: false,
+  },
 
   // --- Audio & Music ---
   {
