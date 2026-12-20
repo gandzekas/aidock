@@ -1027,4 +1027,15 @@ export const seedTools: SeedTool[] = [
     tags: ['rag', 'data-framework', 'indexing', 'open-source'],
     featured: false,
   },
+
+  {
+    name: 'SealedIn',
+    description: 'Privacy-focused AI router with no account, email or registration required, offering uncensored models and abliterated routes. Its free public MCP endpoint exposes model discovery, prices and API documentation without an API key; inference is separate and prepaid.',
+    category: 'Code & Development',
+    pricing_model: 'freemium',
+    website_url: 'https://sealedin.ai',
+    logo_url: null,
+    tags: ['privacy', 'ai-router', 'no-registration', 'uncensored', 'abliterated', 'mcp'],
+    featured: false,
+  },
 ];
