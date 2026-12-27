@@ -168,6 +168,16 @@ export const seedTools: SeedTool[] = [
 
   // --- Video Generation ---
   {
+    name: 'LobbyClip',
+    description: 'Turns two photos of friends, couples or pets into 1–15 second Hotel Lobby-style duo videos. MP4 downloads at 480p or 720p cost $4.99 or $8.99 per video, with no subscription. The layout preview is free; an eligible Google account has only one lifetime limited trial.',
+    category: 'Video Generation',
+    pricing_model: 'paid',
+    website_url: 'https://www.lobbyclip.com/',
+    logo_url: 'https://www.lobbyclip.com/images/lobbyclip-logo.webp',
+    tags: ['video-generation', 'photo-to-video', 'duo-video', 'mp4'],
+    featured: false,
+  },
+  {
     name: 'Runway',
     description: 'AI video generation and editing platform with Gen-2 for text-to-video, motion tracking, green screen removal, and real-time collaboration.',
     category: 'Video Generation',
